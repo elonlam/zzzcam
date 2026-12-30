@@ -9,6 +9,7 @@
 [![Live](https://img.shields.io/badge/在线体验-elonlam.github.io%2Fzzzcam-FFC83D?style=for-the-badge&labelColor=14141c)](https://elonlam.github.io/zzzcam/)
 [![Mirror](https://img.shields.io/badge/镜像-zzzcam.pages.dev-F38020?style=for-the-badge&labelColor=14141c)](https://zzzcam.pages.dev/)
 [![Version](https://img.shields.io/badge/version-v2.0.5-E23B3B?style=for-the-badge&labelColor=14141c)](#版本)
+[![License](https://img.shields.io/badge/license-MIT-2EA44F?style=for-the-badge&labelColor=14141c)](LICENSE)
 
 </div>
 
@@ -94,6 +95,10 @@ screenshots/          README 截图
 
 - **v2.0.5**（2026-12-30）省电 / 性能 2.0「按需唤醒」——功能与成片画质不变，只砍空转。
 - **v2.0.4** 真·闪光灯 / 手电筒（LED torch）· v2.0.3 控制栏平衡 · v2.0.2 布局微调 · v2.0.0 镜头切换 + 录像 + 前置自拍。
+
+## 📄 许可证
+
+[MIT](LICENSE) © 2026 elonlam —— 可自由使用、复制、修改、分发（保留版权与许可声明即可），按「现状」提供、不附任何担保。此许可仅覆盖本仓库中的代码与原创素材，文中提及的游戏 / 品牌名称与标识归各自权利人所有。
 
 ## ⚠️ 说明与边界
 
