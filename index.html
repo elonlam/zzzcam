@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+<meta name="theme-color" content="#0E0E14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ZZZ CAM">
+<meta name="description" content="ZZZ CAM · 新艾利都冲洗台 — 38 款滤镜 + 20 款相框的本地相机 PWA · 前置/后置切换 · 录像 · 闪光灯">
+<title>ZZZ CAM · 新艾利都冲洗台</title>
+<link rel="manifest" href="manifest.webmanifest?v=2.0.5">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css?v=2.0.5">
+</head>
+<body>
+
+<!-- ============ 0. POWER ON ============ -->
+<div id="power">
+  <div class="pw-bg" aria-hidden="true">
+    <div class="pw-rays"></div>
+    <div class="pw-sun"></div>
+    <div class="pw-orbit pw-orbit-a"></div>
+    <div class="pw-orbit pw-orbit-b"></div>
+    <div class="pw-bigword pw-bigword-a">ERIDU</div>
+    <div class="pw-bigword pw-bigword-b">3Z</div>
+    <div class="pw-dots"></div>
+    <div class="pw-film pw-film-l"></div>
+    <div class="pw-film pw-film-r"></div>
+    <div class="pw-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="pw-top"><span>ZZZ · CAM DIVISION</span><span class="pw-top-mid">● ● ●</span><span>MODEL 3Z-87 / NEW ERIDU</span></div>
+  <div class="pw-cnr pw-cnr-tl"></div><div class="pw-cnr pw-cnr-tr"></div><div class="pw-cnr pw-cnr-bl"></div><div class="pw-cnr pw-cnr-br"></div>
+  <div class="pw-tape pw-tape-top"></div>
+  <div class="pw-core">
+    <div class="pw-kicker"><i>◉</i> NEW ERIDU · PHOTO LAB <i>◉</i></div>
+    <div class="pw-logo"><span class="pw-z">ZZZ</span><span class="pw-cam">CAM</span></div>
+    <div class="pw-cn">新艾利都 · 便携冲洗台</div>
+    <div class="pw-chips"><span>38 FILTERS</span><span>20 FRAMES</span><span>4K · 8K · REC</span><span>100% LOCAL</span></div>
+    <button id="btnPower" class="pw-btn" type="button"><span class="pw-ring"></span><span class="pw-btn-txt">TAP TO POWER ON</span></button>
+    <div class="pw-hint">点一下通电 · 首次请允许相机权限</div>
+    <div class="pw-deck" aria-hidden="true">
+      <div class="pw-cells">
+        <div class="pw-cell"><b>f/2.8</b><i>APERTURE</i></div>
+        <div class="pw-cell"><b>1/125s</b><i>SHUTTER</i></div>
+        <div class="pw-cell"><b>ISO 400</b><i>SENSITIVITY</i></div>
+        <div class="pw-cell"><b>23MM</b><i>PRIME LENS</i></div>
+      </div>
+      <div class="pw-check"><span><i>●</i>LENS OK</span><span><i>●</i>SENSOR OK</span><span><i>●</i>FILM 36 EXP READY</span></div>
+    </div>
+  </div>
+  <div class="pw-tape pw-tape-bot"></div>
+  <div class="pw-serial">INSTANT FILM · NO. 0001 · PRINTED IN NEW ERIDU · 3Z STUDIO</div>
+  <div class="pw-foot">PWA v2.0.5 · 38 FILTERS · 20 FRAMES · 4K / 8K ULTRA · REC · FLASH · 100% LOCAL</div>
+</div>
+
+<!-- ============ 1. BOOT ANIMATION ============ -->
+<div id="boot" class="hidden" aria-hidden="true">
+  <div class="b-line"></div>
+  <div class="b-screen">
+    <div class="b-sun"></div>
+    <div class="b-beam"></div>
+    <div class="b-glitch">
+      <div class="b-tape b-tape1"></div>
+      <div class="b-tape b-tape2"></div>
+      <div class="b-logo">ZZZ</div>
+      <div class="b-subs">
+        <div class="b-sub">CAMERA · 新艾利都冲洗台</div>
+        <div class="b-sub b-z3">Z·Z·Z<i>ZENLESS ZONE ZERO</i></div>
+      </div>
+      <div class="b-status" id="bStatus">SYS.BOOT ... OK</div>
+    </div>
+    <div class="b-scan"></div>
+    <div class="b-redlines"></div>
+    <div class="b-slices"></div>
+    <div class="b-flash"></div>
+  </div>
+</div>
+
+<!-- ============ 2. MAIN APP ============ -->
+<main id="app" class="hidden">
+  <header id="hud">
+    <span class="brand">ZZZ<b>CAM</b></span>
+    <span class="rec" id="rec"><i></i><span id="recTxt">REC</span></span>
+    <span class="hudres" id="hudRes">STANDBY</span>
+    <span class="tc" id="hudTc">00:00:00:00</span>
+    <span class="bat" id="hudBat">PWR▮▮▮</span>
+  </header>
+
+  <section id="stage">
+    <div id="bgfx" aria-hidden="true">
+      <div class="bg-word bw-a">NEW ERIDU</div>
+      <div class="bg-word bw-b">ZENLESS · ZONE · ZERO</div>
+      <div class="bg-word bw-c">Z·Z·Z</div>
+      <div class="bg-ring br-a"></div>
+      <div class="bg-ring br-b"></div>
+      <div class="bg-tape bt-a"></div>
+      <div class="bg-dots bd-a"></div>
+      <div class="bg-tag">
+        <div class="bt-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="bt-bc"></div>
+        <div class="bt-txt"><b>▶ SP</b>3Z-0001 · NEW ERIDU</div>
+      </div>
+    </div>
+    <div id="viewport">
+      <canvas id="view" width="960" height="540"></canvas>
+      <div id="scan"></div>
+      <div class="vp-grid" aria-hidden="true"></div>
+      <div class="vp-af" aria-hidden="true"></div>
+      <div class="cnr c-tl"></div><div class="cnr c-tr"></div><div class="cnr c-bl"></div><div class="cnr c-br"></div>
+      <div class="vptag" id="vpTag">● LIVE</div>
+      <div class="vpzoom" id="vpZoom">×1.0</div>
+      <div class="vpshot" id="vpShot">P · EV 0.0</div>
+      <div class="vp-ev" id="vpEv" aria-hidden="true"><span class="ev-k">EV</span><span class="ev-scale"><b class="ev-ptr" id="evPtr"></b></span></div>
+
+      <div id="vpTop">
+        <button id="btnFlip" class="ibtn flipbtn" type="button" aria-label="切换前置/后置镜头" aria-pressed="false" title="切换前置/后置镜头"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a7.5 7.5 0 0 1 13-4.6L20 7"/><path d="M20 3.5V7h-3.5"/><path d="M20 15a7.5 7.5 0 0 1-13 4.6L4 17"/><path d="M4 20.5V17h3.5"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></button>
+        <button id="btnFlash" class="ibtn flashbtn" type="button" aria-label="闪光灯开关 · 长按手电筒常亮" aria-pressed="false" title="闪光灯 OFF · 点一下开启 · 长按开手电筒"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M13.4 2.1 4.6 13.5h5.8l-1.4 8.4 9-11.8h-5.9l1.3-8z"/></svg></button>
+      </div>
+      <div id="vpFill" aria-hidden="true"></div>
+
+      <div id="status" class="hidden">
+        <div class="st-box">
+          <div class="st-ico" id="stIco">◉</div>
+          <div class="st-txt" id="statusTxt">CAMERA BOOT…</div>
+          <button class="btn-blaze" id="statusBtn" type="button">开启相机</button>
+          <div class="st-row">
+            <button class="btn-ghost" id="statusPro" type="button">用原相机 PRO</button>
+            <button class="btn-ghost" id="statusSample" type="button">看样片</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="proPanel" class="hidden">
+        <div class="pro-kicker">PRO MODE · 原生相机直出</div>
+        <div class="pro-title">12MP <em>→</em> 4K <em>·</em> 48MP <em>→</em> 8K 超清 <em>·</em> ×2 可选</div>
+        <p class="pro-desc">系统原片自动套滤镜 + 相框 · 打开画质旁的「×2」可把 12MP 原片推到 8K 超采样 · 只在本机处理</p>
+        <p class="pro-tip">48MP 需在系统相机开启：设置 → 相机 → 格式 → ProRAW 与分辨率控制，再切 48MP 选 HEIF Max / JPEG 最大</p>
+        <div class="pro-btns">
+          <button id="btnProShoot" class="btn-blaze big" type="button">● 打开系统原相机</button>
+          <button id="btnProPick" class="btn-ghost" type="button">从相册选原片</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dock">
+    <div id="ctrlbar">
+      <div class="segwrap">
+        <div class="seg" id="modeSeg">
+          <button type="button" data-mode="live" class="on">LIVE</button>
+          <button type="button" data-mode="pro">PRO</button>
+        </div>
+      </div>
+      <button id="btnShutter" type="button" aria-label="快门 · 光圈叶片"><canvas id="irisCv" width="240" height="240" aria-hidden="true"></canvas><span id="stopGlyph" class="stopglyph" aria-hidden="true"></span></button>
+      <div class="rightbtns">
+        <button id="btnRoll" class="ibtn" type="button" aria-label="本次胶卷">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="1"/><path d="M3.5 15.5l5-5 4 4 3-3 5.5 5.5"/><circle cx="8.3" cy="9.4" r="1.3" fill="currentColor" stroke="none"/></svg>
+          <b id="rollCount" class="badge hidden">0</b>
+        </button>
+        <button id="btnAdjust" class="ibtn" type="button" aria-label="调色">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h8.5M19.5 7H20M4 17h.5M12 17h8"/><circle cx="16" cy="7" r="2.7"/><circle cx="8.5" cy="17" r="2.7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="zoomrow">
+      <span class="zval" id="zoomVal">×1.0</span>
+      <input id="zoomRange" type="range" min="1" max="4" step="0.05" value="1" aria-label="数码变焦">
+      <div class="zpresets">
+        <button type="button" class="zp on" data-z="1">1×</button>
+        <button type="button" class="zp" data-z="2">2×</button>
+        <button type="button" class="zp" data-z="4">4×</button>
+      </div>
+    </div>
+
+    <div id="fmtbar">
+      <div class="fgroup" id="ratioSeg" role="group" aria-label="画幅比例">
+        <span class="fglabel">画幅</span>
+        <button type="button" data-r="16:9" class="on">16:9</button>
+        <button type="button" data-r="3:2">3:2</button>
+        <button type="button" data-r="4:3">4:3</button>
+        <button type="button" data-r="1:1">1:1</button>
+        <button type="button" data-r="3:4">3:4</button>
+        <button type="button" data-r="2:3">2:3</button>
+        <button type="button" data-r="9:16">9:16</button>
+      </div>
+      <div class="fgroup" id="qualSeg" role="group" aria-label="画质档位">
+        <span class="fglabel">画质</span>
+        <button type="button" data-q="max" class="on">MAX</button>
+        <button type="button" data-q="1080">1080P</button>
+        <button type="button" data-q="720">720P</button>
+        <button type="button" id="btnSR" class="srbtn" aria-pressed="false" aria-label="2倍超采样" title="×2 超采样：只在按下快门冲洗时放大并锐化">×2</button>
+      </div>
+      <div class="fgroup vqual" id="vqualSeg" role="group" aria-label="录像清晰度与帧率">
+        <span class="fglabel">录像</span>
+        <button type="button" data-vr="720">720P</button>
+        <button type="button" data-vr="1080" class="on">1080P</button>
+        <button type="button" data-vr="2k">2K</button>
+        <button type="button" data-vr="max">MAX</button>
+        <button type="button" data-vf="30" class="vfr on">30</button>
+        <button type="button" data-vf="60" class="vfr">60</button>
+      </div>
+      <div class="fmtpills">
+        <button id="btnVideo" class="stampbtn vidbtn" type="button" aria-label="录像模式开关"><span class="vdot">●</span>录像<b id="vidTag">OFF</b></button>
+        <button id="btnSfx" class="stampbtn" type="button" aria-label="快门音效">音效<b id="sfxTag">LONG</b></button>
+        <button id="btnStamp" class="stampbtn" type="button" aria-label="时间戳开关与样式">日期<b id="stampTag">OFF</b></button>
+      </div>
+    </div>
+
+    <div id="shotrow" data-mode="P">
+      <div class="dial" id="modeDial" role="group" aria-label="拍摄挡位 P A S M">
+        <button type="button" data-sm="P" class="on" aria-label="P 程序自动">P</button>
+        <button type="button" data-sm="A" aria-label="A 光圈优先">A</button>
+        <button type="button" data-sm="S" aria-label="S 快门优先">S</button>
+        <button type="button" data-sm="M" aria-label="M 手动 ISO">M</button>
+      </div>
+      <input id="shotRange" type="range" min="0" max="8" step="1" value="4" aria-label="挡位参数">
+      <output id="shotOut" class="sout">EV 0.0</output>
+    </div>
+
+    <div class="tapediv"></div>
+
+    <div id="frameStrip" class="strip"></div>
+
+    <div id="ftabs">
+      <button type="button" class="ftab on" data-group="zzz">ZZZ</button>
+      <button type="button" class="ftab" data-group="film">FILM</button>
+      <button type="button" class="ftab" data-group="kodak">KODAK</button>
+      <button type="button" class="ftab" data-group="charmera">CHARMERA</button>
+      <span class="fcount" id="fcount"></span>
+    </div>
+    <div id="filterStrip" class="strip"></div>
+  </section>
+</main>
+
+<!-- ============ 3. REVIEW ============ -->
+<div id="review" class="sheet hidden">
+  <div class="sheet-head">
+    <div class="sheet-title" id="revTitle">FILM DEVELOPED <span>// 已冲洗</span></div>
+    <button class="xbtn" id="btnRevClose" type="button">✕</button>
+  </div>
+  <div class="rwrap">
+    <div class="rfilm rfilm-t" aria-hidden="true"></div>
+    <img id="reviewImg" alt="成片">
+    <video id="reviewVid" class="hidden" playsinline controls></video>
+    <div class="rstamp" aria-hidden="true"><b>ZZZ</b><span>PHOTO LAB</span><i>NEW ERIDU · 已冲洗</i></div>
+    <div class="rfilm rfilm-b" aria-hidden="true"></div>
+  </div>
+  <div class="rmeta">
+    <div class="rm-big"><span id="revDim">—</span><em id="revMp"></em></div>
+    <div class="rm-small" id="revMeta">—</div>
+  </div>
+  <div class="rbtns">
+    <button id="btnSave" class="btn-blaze big" type="button">存到相册</button>
+    <button id="btnDownload" class="btn-ghost" type="button">下载文件</button>
+    <button id="btnRevBack" class="btn-ghost" type="button">继续拍</button>
+  </div>
+</div>
+
+<!-- ============ 4. ADJUST SHEET ============ -->
+<div id="adjust" class="sheet dim hidden">
+  <div class="bs-card">
+    <div class="bs-head">
+      <div class="bs-title">COLOR LAB <span>// 调色台</span></div>
+      <div class="bs-actions">
+        <button id="btnAdjReset" class="btn-ghost tiny" type="button">重置 RESET</button>
+        <button id="btnAdjClose" class="xbtn" type="button">✕</button>
+      </div>
+    </div>
+    <div class="adj-row"><div class="adj-k"><b>曝光</b><i>EXPOSURE</i></div><input type="range" id="adjExposure" min="-100" max="100" value="0"><output id="outExposure">0</output></div>
+    <div class="adj-row"><div class="adj-k"><b>对比</b><i>CONTRAST</i></div><input type="range" id="adjContrast" min="-100" max="100" value="0"><output id="outContrast">0</output></div>
+    <div class="adj-row"><div class="adj-k"><b>饱和</b><i>SATURATION</i></div><input type="range" id="adjSaturation" min="-100" max="100" value="0"><output id="outSaturation">0</output></div>
+    <div class="adj-row"><div class="adj-k"><b>锐度</b><i>SHARPEN</i></div><input type="range" id="adjSharpen" min="0" max="100" value="0"><output id="outSharpen">0</output></div>
+    <div class="adj-row"><div class="adj-k"><b>色温</b><i>TEMPERATURE</i></div><input type="range" id="adjTemp" min="-100" max="100" value="0"><output id="outTemp">0</output></div>
+    <div class="adj-row"><div class="adj-k"><b>颗粒</b><i>GRAIN</i></div><input type="range" id="adjGrain" min="0" max="100" value="0"><output id="outGrain">0</output></div>
+    <div class="adj-row"><div class="adj-k"><b>暗角</b><i>VIGNETTE</i></div><input type="range" id="adjVignette" min="0" max="100" value="0"><output id="outVignette">0</output></div>
+    <div class="adj-foot">调色实时作用于取景 &amp; 成片 · 与滤镜叠加 · 锐度为边缘感知 USM（防白边）</div>
+  </div>
+</div>
+
+<!-- ============ 5. ROLL ============ -->
+<div id="roll" class="sheet hidden">
+  <div class="sheet-head">
+    <div class="sheet-title">SESSION ROLL <span>// 本次胶卷</span></div>
+    <button class="xbtn" id="btnRollClose" type="button">✕</button>
+  </div>
+  <div id="rollGrid" class="roll-grid"></div>
+  <div class="roll-foot">只保存在本次会话 · 想要留底请「存到相册」</div>
+</div>
+
+<!-- ============ 4B. DATE STAMP SHEET ============ -->
+<div id="stamp" class="sheet dim hidden">
+  <div class="bs-card stamp-card">
+    <div class="bs-head">
+      <div class="bs-title">DATE STAMP <span>// 时间戳</span></div>
+      <button id="btnStampClose" class="xbtn" type="button">✕</button>
+    </div>
+    <div class="stamp-grid" id="stampOpts">
+      <button type="button" class="stamp-opt on" data-st="off"><b>OFF</b><i>关闭</i><em>不带日期水印</em></button>
+      <button type="button" class="stamp-opt" data-st="ccd"><b>CCD '87</b><i>老式橙色点阵</i><em>'26 12 28</em></button>
+      <button type="button" class="stamp-opt" data-st="amber"><b>AMBER</b><i>琥珀日期条</i><em>2026.12.28 23:41</em></button>
+      <button type="button" class="stamp-opt" data-st="zero"><b>ZERO</b><i>新艾利都斜切标</i><em>NEW ERIDU 2026.12.28</em></button>
+      <button type="button" class="stamp-opt" data-st="clean"><b>CLEAN</b><i>极简白字</i><em>2026.12.28 23:41</em></button>
+    </div>
+    <div class="adj-foot">时间戳同时作用于取景 &amp; 成片 · 成片记录按下快门的那一刻</div>
+  </div>
+</div>
+
+<!-- ============ 4C. SHUTTER SFX SHEET (v1.9.3 · 5 项：MUTE / LONG 默认 / SNAP / SOFT / BLADE) ============ -->
+<div id="sfx" class="sheet dim hidden">
+  <div class="bs-card stamp-card">
+    <div class="bs-head">
+      <div class="bs-title">SHUTTER SFX <span>// 快门音效</span></div>
+      <button id="btnSfxClose" class="xbtn" type="button">✕</button>
+    </div>
+    <div class="stamp-grid sfx-grid" id="sfxOpts">
+      <button type="button" class="stamp-opt" data-sfx="off"><b>MUTE</b><i>静音 · 一点声音都不出</i><em>0 ms · SILENT</em></button>
+      <button type="button" class="stamp-opt on" data-sfx="u1"><b>LONG</b><i>长快门缩短版 · 带回弹</i><em>393 ms · 默认</em></button>
+      <button type="button" class="stamp-opt" data-sfx="u3"><b>SNAP</b><i>脆响快门 · 干净利落</i><em>313 ms</em></button>
+      <button type="button" class="stamp-opt" data-sfx="u4"><b>SOFT</b><i>轻快门 · 小声「嗒嗒」</i><em>183 ms</em></button>
+      <button type="button" class="stamp-opt" data-sfx="synth"><b>BLADE</b><i>合成叶片声 · v1.9.1 原创</i><em>720 ms</em></button>
+    </div>
+    <div class="adj-foot">点卡片立刻试听 · 选「静音」后按快门全程无声（震动与光圈动画照旧）· 开机音与按键提示音不变</div>
+  </div>
+</div>
+
+<div id="flash"></div>
+<div id="toast"></div>
+
+<video id="video" playsinline muted autoplay></video>
+<input type="file" id="filePro" accept="image/*" capture="environment" hidden>
+<input type="file" id="filePick" accept="image/*" hidden>
+
+<script src="data/filters.js?v=2.0.5"></script>
+<script src="data/frames.js?v=2.0.5"></script>
+<script src="app.js?v=2.0.5"></script>
+</body>
+</html>
