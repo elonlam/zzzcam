@@ -6,8 +6,8 @@
 
 **绝区零 × 柯达风味的复古相机 PWA** —— 38 款滤镜 · 20 款相框 · 4K 录像 · 真·闪光灯 · 100% 本地处理
 
-[![Live](https://img.shields.io/badge/在线体验-elonlam.github.io%2Fzzzcam-FFC83D?style=for-the-badge&labelColor=14141c)](https://elonlam.github.io/zzzcam/)
-[![Mirror](https://img.shields.io/badge/镜像-zzzcam.pages.dev-F38020?style=for-the-badge&labelColor=14141c)](https://zzzcam.pages.dev/)
+[![国内直达](https://img.shields.io/badge/%E5%9B%BD%E5%86%85%E7%9B%B4%E8%BE%BE-zzzcam.pages.dev-FFC83D?style=for-the-badge&labelColor=14141c)](https://zzzcam.pages.dev/)
+[![GitHub镜像](https://img.shields.io/badge/GitHub%E9%95%9C%E5%83%8F-elonlam.github.io%2Fzzzcam-F38020?style=for-the-badge&labelColor=14141c)](https://elonlam.github.io/zzzcam/)
 [![Version](https://img.shields.io/badge/version-v2.0.5-E23B3B?style=for-the-badge&labelColor=14141c)](#版本)
 [![License](https://img.shields.io/badge/license-MIT-2EA44F?style=for-the-badge&labelColor=14141c)](LICENSE)
 
@@ -45,14 +45,34 @@
 | 🔊 **音效** | 录屏提取的 ZZZ 开机音、5 种快门声（含静音；默认 LONG 缩短版） |
 | 🧩 **PWA** | 可安装到主屏幕、Service Worker 离线缓存核心资源；代码网络优先，永远拿最新版 |
 
-## 📱 快速开始（iPhone）
+## 📱 快速开始 · 把网页「变成 App」
 
-1. 用 **Safari** 打开 👉 **https://elonlam.github.io/zzzcam/**
-2. 点底部分享按钮 → **添加到主屏幕**（图标会出现在桌面，之后像原生 App 一样全屏运行）
-3. 打开后点电源开机 → 允许相机权限
-4. 选滤镜 / 相框 / 画幅 → 按中间的光圈快门 → 显影 → **存到相册**
+> 两个入口，同一份 v2.0.5，随便用哪个都行：
+>
+> - 🇨🇳 **国内直达（推荐）** 👉 **https://zzzcam.pages.dev** —— Cloudflare Pages，国内直连更稳
+> - 🐙 **GitHub 镜像（备用）** 👉 **https://elonlam.github.io/zzzcam/** —— github.io 在国内有时会抽风，打不开就换上面那个
 
-> 摄像头 API 需要 HTTPS 安全上下文：GitHub Pages 与 Cloudflare Pages 都天然满足；本地调试可用 `http://localhost`（同样被视为安全上下文）。
+### 📲 点击「添加到桌面」= 直接得到一个 App
+
+ZZZ CAM 是 **PWA（渐进式 Web 应用）**：不用去 App Store 下载，在浏览器里点一下「添加到主屏幕 / 安装」，桌面上就会多出一个 **ZZZ CAM 图标**。之后从图标打开：**没有地址栏、没有浏览器按钮、全屏运行**，跟原生 App 用起来一模一样；核心资源被 Service Worker 缓存在本机，弱网也能开机。
+
+| 设备 | 怎么加 | 加完是什么样 |
+| --- | --- | --- |
+| **iPhone / iPad**（Safari） | 打开链接 → 底部「分享 ⬆️」→ **添加到主屏幕** → 右上角「添加」 | 桌面多出 ZZZ CAM 图标，点开全屏启动（独立于 Safari 标签页，像原生 App） |
+| **Android**（Chrome / Edge） | 打开链接 → 右上「⋮」→ **安装应用 / 添加到主屏幕** → 安装 | 桌面图标 + 独立窗口运行，也出现在应用列表里 |
+| **电脑**（Chrome / Edge） | 打开链接 → 地址栏右侧的「安装」图标（或 ⋮ → 安装 ZZZ CAM） | 独立窗口的桌面应用，任务栏 / 开始菜单都有图标 |
+
+> 💡 iPhone 请用 **Safari** 打开再添加（微信 / 抖音内置浏览器里没有「添加到主屏幕」）；从桌面图标首次打开会请求 **允许相机**，点允许即可。
+>
+> 📌 主屏图标用的是「添加那一刻」的快照（图标 + 名字 + 缓存版本）；以后我们更新版本，从图标打开会自动拿到新版，不用重新添加（除非图标本身改了 → 删掉旧图标重新添加一次）。
+
+### 🕹️ 三步开机拍照
+
+1. 从桌面图标打开 ZZZ CAM → 点电源键开机（CRT 开机动画 + ZZZ 音效）
+2. 允许相机权限 → 选滤镜 / 相框 / 画幅（或切到 **PRO** 导入相册原片，套同一套滤镜和相框）
+3. 按中间的光圈快门 → 显影 → **存到相册**（或下载文件）
+
+> 摄像头 API 需要 HTTPS 安全上下文：Cloudflare Pages 与 GitHub Pages 都天然满足；本地调试可用 `http://localhost`（同样被视为安全上下文）。
 
 ## 🚀 部署你自己的副本
 
